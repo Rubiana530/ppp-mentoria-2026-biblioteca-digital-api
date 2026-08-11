@@ -1,0 +1,31 @@
+{
+  "name": "ppp-mentoria-2026-biblioteca-digital-api",
+  "version": "1.0.0",
+  "description": "Projeto de Portfólio Pessoal da Mentoria 2.0 em Testes de Software",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rubiana530/ppp-mentoria-2026-biblioteca-digital-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Rubiana530/ppp-mentoria-2026-biblioteca-digital-api/issues"
+  },
+  "homepage": "https://github.com/Rubiana530/ppp-mentoria-2026-biblioteca-digital-api#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1",
+    "yamljs": "^0.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,400 @@
+openapi: 3.0.0
+
+info:
+  title: Biblioteca Digital API
+  version: 1.0.0
+  description: API REST para gerenciamento de livros, leitores e empréstimos.
+
+servers:
+  - url: http://localhost:3000
+
+tags:
+  - name: Livros
+    description: Operações relacionadas aos livros
+
+  - name: Leitores
+    description: Operações relacionadas aos leitores
+
+  - name: Empréstimos
+    description: Operações relacionadas aos empréstimos
+
+paths:
+
+  # =========================
+  # LIVROS
+  # =========================
+
+  /livros:
+
+    get:
+      tags:
+        - Livros
+      summary: Listar livros
+      responses:
+        '200':
+          description: Lista de livros retornada com sucesso
+
+    post:
+      tags:
+        - Livros
+      summary: Cadastrar livro
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - titulo
+                - autor
+                - isbn
+                - anoPublicacao
+                - categoria
+              properties:
+                titulo:
+                  type: string
+                  example: O Senhor dos Anéis
+
+                autor:
+                  type: string
+                  example: J.R.R Tolkien
+
+                isbn:
+                  type: string
+                  example: "9788533613379"
+
+                anoPublicacao:
+                  type: integer
+                  example: 1954
+
+                categoria:
+                  type: string
+                  example: Fantasia
+
+      responses:
+        '201':
+          description: Livro cadastrado com sucesso
+
+        '400':
+          description: Dados inválidos
+
+
+  /livros/{id}:
+
+    get:
+      tags:
+        - Livros
+      summary: Buscar livro por ID
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        '200':
+          description: Livro encontrado
+
+        '404':
+          description: Livro não encontrado
+
+
+    put:
+      tags:
+        - Livros
+      summary: Atualizar livro
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - titulo
+                - autor
+                - isbn
+                - anoPublicacao
+                - categoria
+              properties:
+                titulo:
+                  type: string
+                  example: O Senhor dos Anéis - Edição Especial
+
+                autor:
+                  type: string
+                  example: J.R.R Tolkien
+
+                isbn:
+                  type: string
+                  example: "9788533613379"
+
+                anoPublicacao:
+                  type: integer
+                  example: 1954
+
+                categoria:
+                  type: string
+                  example: Fantasia
+
+      responses:
+        '200':
+          description: Livro atualizado
+
+        '400':
+          description: Dados inválidos
+
+        '404':
+          description: Livro não encontrado
+
+
+    delete:
+      tags:
+        - Livros
+      summary: Excluir livro
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        '200':
+          description: Livro excluído
+
+        '404':
+          description: Livro não encontrado
+
+
+  # =========================
+  # LEITORES
+  # =========================
+
+  /leitores:
+
+    get:
+      tags:
+        - Leitores
+      summary: Listar leitores
+
+      responses:
+        '200':
+          description: Lista de leitores retornada com sucesso
+
+
+    post:
+      tags:
+        - Leitores
+      summary: Cadastrar leitor
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - nome
+                - email
+                - telefone
+                - cpf
+              properties:
+                nome:
+                  type: string
+                  example: Maria Silva
+
+                email:
+                  type: string
+                  example: maria@email.com
+
+                telefone:
+                  type: string
+                  example: "11999999999"
+
+                cpf:
+                  type: string
+                  example: "12345678900"
+
+      responses:
+        '201':
+          description: Leitor cadastrado com sucesso
+
+        '400':
+          description: Dados inválidos
+
+
+  /leitores/{id}:
+
+    get:
+      tags:
+        - Leitores
+      summary: Buscar leitor por ID
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        '200':
+          description: Leitor encontrado
+
+        '404':
+          description: Leitor não encontrado
+
+
+    put:
+      tags:
+        - Leitores
+      summary: Atualizar leitor
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - nome
+                - email
+                - telefone
+                - cpf
+              properties:
+                nome:
+                  type: string
+                  example: Maria Silva
+
+                email:
+                  type: string
+                  example: maria@email.com
+
+                telefone:
+                  type: string
+                  example: "11999999999"
+
+                cpf:
+                  type: string
+                  example: "12345678900"
+
+      responses:
+        '200':
+          description: Leitor atualizado
+
+        '400':
+          description: Dados inválidos
+
+        '404':
+          description: Leitor não encontrado
+
+
+    delete:
+      tags:
+        - Leitores
+      summary: Excluir leitor
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        '200':
+          description: Leitor excluído
+
+        '404':
+          description: Leitor não encontrado
+
+
+  # =========================
+  # EMPRÉSTIMOS
+  # =========================
+
+  /emprestimos:
+
+    get:
+      tags:
+        - Empréstimos
+      summary: Listar empréstimos
+
+      responses:
+        '200':
+          description: Lista de empréstimos retornada com sucesso
+
+
+    post:
+      tags:
+        - Empréstimos
+      summary: Registrar empréstimo
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - livroId
+                - leitorId
+              properties:
+                livroId:
+                  type: integer
+                  example: 1
+
+                leitorId:
+                  type: integer
+                  example: 1
+
+      responses:
+        '201':
+          description: Empréstimo realizado com sucesso
+
+        '404':
+          description: Livro ou leitor não encontrado
+
+        '409':
+          description: Livro já emprestado
+
+
+  /emprestimos/{id}/devolucao:
+
+    put:
+      tags:
+        - Empréstimos
+      summary: Registrar devolução de livro
+
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+
+      responses:
+        '200':
+          description: Livro devolvido com sucesso
+
+        '404':
+          description: Empréstimo não encontrado
