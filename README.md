@@ -1,9 +1,9 @@
 # ppp-mentoria-2026-biblioteca-digital-api
-# 📚 Biblioteca Digital API
+# Biblioteca Digital API
 
 Projeto de portfólio desenvolvido durante a Mentoria 2.0 em Testes de Software.
 
-## 🎯 Objetivo
+## Objetivo
 
 Desenvolver uma API REST para gerenciamento de uma Biblioteca Digital,
 contemplando o cadastro e gerenciamento de livros, leitores, empréstimos
@@ -13,29 +13,29 @@ O projeto tem como objetivo demonstrar conhecimentos em desenvolvimento
 e testes de APIs REST, documentação, validação de regras de negócio,
 execução de testes e aplicação de boas práticas de QA.
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
-### 📖 Livros
+### Livros
 - Cadastrar livro
 - Listar livros
 - Buscar livro por ID
 - Atualizar livro
 - Excluir livro
 
-### 👤 Leitores
+### Leitores
 - Cadastrar leitor
 - Listar leitores
 - Buscar leitor por ID
 - Atualizar leitor
 - Excluir leitor
 
-### 📚 Empréstimos
+### Empréstimos
 - Registrar empréstimo
 - Listar empréstimos
 - Registrar devolução
 - Controlar disponibilidade dos livros
 
-## 📋 Regras de negócio
+## Regras de negócio
 
 ### Livros
 - Título é obrigatório.
@@ -92,7 +92,7 @@ execução de testes e aplicação de boas práticas de QA.
 | GET | `/emprestimos` | Listar empréstimos |
 | PUT | `/emprestimos/{id}/devolucao` | Registrar devolução |
 
-## 🧪 Testes
+##  Testes
 
 Os testes funcionais da API foram executados inicialmente de forma manual
 através do Swagger, validando códigos HTTP, dados retornados e regras de negócio.
@@ -118,12 +118,12 @@ Os casos de teste estão documentados no **GitHub Wiki**.
 Os testes incluem evidências dos resultados obtidos através de capturas
 de tela do Swagger.
 
-## 📖 Documentação da API
+##  Documentação da API
 
 A API possui documentação através do **Swagger/OpenAPI**, permitindo
 visualizar os endpoints, parâmetros, exemplos de requisição e respostas.
 
-## 🛠️ Tecnologias e ferramentas
+##  Tecnologias e ferramentas
 
 - JavaScript
 - Node.js
@@ -133,7 +133,7 @@ visualizar os endpoints, parâmetros, exemplos de requisição e respostas.
 - GitHub
 - Visual Studio Code
 
-## ▶️ Como executar o projeto
+##  Como executar o projeto
 
 ### 1. Clonar o repositório
 
@@ -146,7 +146,7 @@ npm install
 4. Executar a API
 npm run dev
 A API será executada localmente.
-👩‍💻 Sobre o projeto
+ Sobre o projeto
 Este projeto faz parte do meu processo de formação e transição para a área
 de Qualidade de Software (QA), desenvolvido durante a Mentoria 2.0 em Testes
 de Software.
